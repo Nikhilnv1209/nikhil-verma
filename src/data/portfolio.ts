@@ -148,16 +148,16 @@ export const projects: Project[] = [
     demo: 'https://ai-commit.vercel.app',
   },
   {
-    slug: 'expensetracker',
+    slug: 'cashlane',
     title: 'CashLane',
     label: 'Personal project · Privacy-first',
     summary: 'A privacy-first Android tracker with a local finance agent.',
     description:
       'CashLane is a privacy-first Android expense tracker I built for my own use: it parses bank and UPI SMS on device, categorizes my spending, and lets an AI assistant answer questions about my own transactions — entirely from local storage.',
-    image: '/projects/expensetracker-home.webp',
+    image: '/projects/cashlane-home.webp',
     phones: [
-      '/projects/expensetracker-home.webp',
-      '/projects/expensetracker-agent.webp',
+      '/projects/cashlane-home.webp',
+      '/projects/cashlane-agent.webp',
     ],
     mediaAspect: 390 / 884,
     tech: [
