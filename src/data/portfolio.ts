@@ -149,11 +149,11 @@ export const projects: Project[] = [
   },
   {
     slug: 'expensetracker',
-    title: 'ExpenseTracker',
+    title: 'CashLane',
     label: 'Personal project · Privacy-first',
     summary: 'A privacy-first Android tracker with a local finance agent.',
     description:
-      'A privacy-first Android expense tracker I built for my own use: it parses bank and UPI SMS on device, categorizes my spending, and lets an AI assistant answer questions about my own transactions — entirely from local storage.',
+      'CashLane is a privacy-first Android expense tracker I built for my own use: it parses bank and UPI SMS on device, categorizes my spending, and lets an AI assistant answer questions about my own transactions — entirely from local storage.',
     image: '/projects/expensetracker-home.webp',
     phones: [
       '/projects/expensetracker-home.webp',
