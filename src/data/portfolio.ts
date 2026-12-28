@@ -151,9 +151,9 @@ export const projects: Project[] = [
     slug: 'cashlane',
     title: 'CashLane',
     label: 'Personal project · Privacy-first',
-    summary: 'A privacy-first Android tracker with an on-device LLM parser and finance agent.',
+    summary: 'A privacy-first Android tracker with on-device LLM parsing, a finance agent and streaming voice input.',
     description:
-      'CashLane is a privacy-first Android expense tracker I built for my own use: a small language model runs on the phone to parse bank and UPI SMS into structured transactions, categorize spending, and power an AI assistant that answers questions about my own data — no account, server, or sync.',
+      'CashLane is a privacy-first Android expense tracker I built for my own use: a small language model runs on the phone to parse bank and UPI SMS into structured transactions, categorize spending, and power an AI assistant that answers questions about my own data — by typing or talking, since speech recognition is on-device too. No account, server, or sync.',
     image: '/projects/cashlane-home.webp',
     phones: [
       '/projects/cashlane-home.webp',
@@ -171,12 +171,15 @@ export const projects: Project[] = [
       'MVVM',
       'LiteRT-LM',
       'Qwen3.5 0.8B',
+      'TinyASR',
+      'JNI',
     ],
     highlights: [
       'Local SMS import — one-tap import of bank/UPI messages already on the device, plus a manifest-declared receiver that hands incoming SMS to a WorkManager worker, even when the app is closed.',
       'On-device LLM SMS parser — Qwen3.5 0.8B (mixed 4/8-bit, 464 MB) runs through LiteRT-LM on the phone GPU with CPU fallback. Schema-constrained JSON extraction pulls type, amount, merchant, category, date, bank, and account last-4 straight from each bank/UPI SMS — the message never leaves the device.',
       'Local fallbacks and lifecycle — model output is validated against the SMS, with a regex parser as fallback when the model is missing or returns something unusable. The model downloads on demand to app-private storage, loads lazily, and unloads after 120s idle.',
       'Built-in finance agent — chat over my own data, with tool calls for spending summaries, category breakdowns, recategorizing, and cleaning up bad entries. The same on-device Qwen model powers chat through LiteRT-LM.',
+      'On-device speech-to-text — streaming voice input with TinyASR (Rust, bundled via JNI for ARM64) and Silero VAD, with English and Hindi/Marathi/Urdu packs plus local language detection that favours Hindi on low-confidence Hinglish. 100 ms audio chunks stream into a live session so partial and committed words appear in the composer, and audio never leaves the phone.',
       'A tool I actually use — signed release build on my own phone, with Material 3 and Compose, exact-alarm payment reminders, daily spend summaries, and interactive trend and category charts.',
     ],
     href: 'https://github.com/Nikhilnv1209/ExpenseTracker',
