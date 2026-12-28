@@ -30,6 +30,8 @@ export type Project = {
   mediaAspect?: number
   tech: string[]
   highlights: string[]
+  /** Short versions shown on the overview card; falls back to `highlights`. */
+  cardHighlights?: string[]
   href: string
   demo?: string
 }
@@ -161,6 +163,9 @@ export const projects: Project[] = [
     ],
     mediaAspect: 390 / 884,
     tech: [
+      'LiteRT-LM',
+      'Qwen3.5 0.8B',
+      'TinyASR',
       'Kotlin',
       'Jetpack Compose',
       'Material 3',
@@ -169,10 +174,12 @@ export const projects: Project[] = [
       'WorkManager',
       'AlarmManager',
       'MVVM',
-      'LiteRT-LM',
-      'Qwen3.5 0.8B',
-      'TinyASR',
       'JNI',
+    ],
+    cardHighlights: [
+      'Reads your bank and UPI SMS and turns them into clean, categorized transactions — entirely on your phone.',
+      'A built-in finance agent answers questions about your spending, and can recategorize or tidy up entries for you.',
+      'Talk to it in English or Hinglish — live voice input writes straight into the agent chat, and the audio never leaves the device.',
     ],
     highlights: [
       'Local SMS import — one-tap import of bank/UPI messages already on the device, plus a manifest-declared receiver that hands incoming SMS to a WorkManager worker, even when the app is closed.',

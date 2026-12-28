@@ -117,15 +117,15 @@ export function Projects() {
                       {project.summary}
                     </p>
 
-                    <ul className="mt-3.5 space-y-1.5 border-t border-stone-200/80 pt-3.5 dark:border-stone-800/80">
-                      {project.highlights.slice(0, 2).map((highlight) => (
+                    <ul className="mt-4 space-y-2.5 border-t border-stone-200/80 pt-4 dark:border-stone-800/80">
+                      {(project.cardHighlights ?? project.highlights).slice(0, 3).map((highlight) => (
                         <li
                           key={highlight}
-                          className="flex gap-2 text-[13px] leading-5 text-stone-600 dark:text-stone-400"
+                          className="flex gap-2.5 text-sm leading-6 text-stone-700 dark:text-stone-300"
                         >
                           <span
                             aria-hidden="true"
-                            className="mt-[7px] size-1 shrink-0 rounded-full bg-stone-300 dark:bg-stone-600"
+                            className="mt-[9px] size-1 shrink-0 rounded-full bg-stone-300 dark:bg-stone-600"
                           />
                           <span>{highlight}</span>
                         </li>
